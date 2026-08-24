@@ -1,7 +1,11 @@
 module Vertex_Rom(  
     input wire clk,
     // reset cannot be used as lines.hex is burnt into BRAM
+    // core dispatcher asks for a particular line address
     input wire [5:0] model_line_addr,
+
+    // output coordinates of vertices sent back to core dispatcher
+    // core dispatcher hands it over to afree core for linear/angular transformation an draw line
     output reg signed [7:0] x1,
     output reg signed [7:0] x2,
     output reg signed [7:0] y1,
