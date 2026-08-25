@@ -25,7 +25,9 @@ module Vertex_Rom(
     end
 
     always@(posedge clk)begin    
-        // pushes out vertex data of requested line's address  
+        // pushes out vertex data of requested line's
+        
+        address  
         {x1,x2,y1,y2,z1,z2} <= VERTEX_BUFFER[model_line_addr];
     end
 endmodule 

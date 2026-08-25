@@ -5,7 +5,7 @@ module Frame_buffer_unit(
     input wire rd_clk,
     input wire w_ena,
     input wire [16:0] write_addr,
-    input wire write_data,
+    input wire [3:0] write_data,
     input wire [16:0] read_addr,
     output reg read_data
 );
@@ -15,10 +15,11 @@ parameter CORES = 4;
 parameter BUFFER_HEIGHT = 640;
 // evaluates buffer_height at compile time as 120, so doesnt cause overhead in circuit
 parameter BUFFER_WIDTH = 480/CORES;  
+parameter DATA_WIDTH = 4;
 
 // reg [BUFFER_WIDTH-1:0] BUFFER [BUFFER_HEIGHT-1:0]; cannot use this BRAM is continuous data not tabular
 parameter BUFFER_SIZE = BUFFER_HEIGHT * BUFFER_WIDTH;
-reg BUFFER [0:BUFFER_SIZE-1];
+reg [DATA_WIDTH-1:0] BUFFER [0:BUFFER_SIZE-1];
 
 always@(posedge wr_clk)begin
     // w_ena can be made by asking for partiular core as an input in core_dispatcher and if the genvar varibable matches give that one w_ena
