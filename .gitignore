@@ -1,0 +1,67 @@
+# =============================================================================
+# Verilog Simulation & Waveform Outputs
+# =============================================================================
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+*.wlf
+*.out
+*.ppm
+.arkenos/sim/
+sim/
+sim_build/
+work/
+
+# =============================================================================
+# FPGA Synthesis / EDA Tool Build Artifacts (Vivado, Quartus, Yosys, Verilator)
+# =============================================================================
+*.jou
+*.log
+*.str
+*.pb
+*.dcp
+*.bit
+*.bin
+*.rpt
+*.Hwdef
+*.xpe
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+obj_dir/
+db/
+incremental_db/
+output_files/
+.optimus/latex/
+
+# =============================================================================
+# arkenOS & Optimus Local Runtime State
+# (Keeps .arkenos/BOARD.md, .arkenos/artifacts/*.png, and .optimus/agents/**
+#  so cloned repos retain all agent notes, memories, policies, and findings!)
+# =============================================================================
+.arkenos/.arkenos.local.json
+.arkenos/pdf_pages/
+.arkenos/runs/
+.optimus/coordination/
+.optimus/history/
+
+# =============================================================================
+# OS, Editor & Python Temporary Files
+# =============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
